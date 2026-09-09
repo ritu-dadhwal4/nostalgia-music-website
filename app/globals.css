@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  /* Warm gold, pulled from the cassette stripe on the poster. */
+  --color-accent: #f5b53f;
+  --color-accent-glow: #ffd68a;
+  --color-cream: #f6ecdb;
+  --color-ink: #2a1410;
+
+  --font-display: var(--font-display-src), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-sans-src), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-devanagari: var(--font-devanagari-src), "Noto Serif Devanagari",
+    Georgia, serif;
+
+  --animate-vinyl: vinyl-spin 8s linear infinite;
+  --animate-tuned: tuned-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tuned-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-accent) 60%, transparent);
+  }
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-accent) 0%, transparent);
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    background-color: #0d0908;
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/*
+ * Two separately composed plates, not one crop. The gradient underneath is a
+ * colour-matched fallback so the page never reads as broken while the art loads.
+ *
+ * `npm run bg` rewrites the two url() lines below from whatever is sitting in
+ * public/bg, under its own filename — do not rename the uploads.
+ */
+.hero-bg {
+  /* BG:desktop */
+  background-image:
+    url("/bg/shop_desktop.png"),
+    linear-gradient(
+      180deg,
+      #1a6fd4 0%,
+      #2f88d6 24%,
+      #b52c24 44%,
+      #d1462c 64%,
+      #d8c49d 100%
+    );
+}
+
+@media (orientation: portrait) {
+  .hero-bg {
+    /* BG:mobile */
+    background-image:
+      url("/bg/shop_mobile.png"),
+      linear-gradient(
+        180deg,
+        #1a6fd4 0%,
+        #2f88d6 30%,
+        #b52c24 52%,
+        #d1462c 68%,
+        #ddcaa6 100%
+      );
+  }
+}
+
+/* feTurbulence film grain, baked into a data URI so it costs no request. */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+/* Vinyl grooves — concentric hairlines over the label art. */
+.vinyl-grooves {
+  background-image: repeating-radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.11) 0px,
+    rgba(255, 255, 255, 0.11) 0.5px,
+    rgba(0, 0, 0, 0.28) 1px,
+    rgba(0, 0, 0, 0.28) 2.5px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vinyl,
+  .animate-tuned {
+    animation: none !important;
+  }
+}

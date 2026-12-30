@@ -2,7 +2,7 @@
 
 A single-page nostalgia radio: one street corner, one glass player, ten songs.
 
-**Full written walkthrough:** [Build the Viral Nostalgia Music Website With Claude Code](https://aboveyellow.com/blog/nostalgia-music-website-claude-code) — the background prompts, the build prompt, a line-by-line explanation of what it asks for, and the five things that go wrong the first time.
+**Full written walkthrough:** [Build a Nostalgia Music Website](https://aboveyellow.com/ai-projects/build-nostalgia-music-website) — the background prompts, the build prompt, a line-by-line explanation of what it asks for, and the five things that go wrong the first time.
 
 Next.js 16 (App Router, `app/` at the root), React 19, Tailwind CSS v4 via
 `@theme` tokens in `app/globals.css` — no `tailwind.config`, no CSS-in-JS, no
